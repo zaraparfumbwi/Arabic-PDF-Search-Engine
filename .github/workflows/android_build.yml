@@ -41,7 +41,13 @@ jobs:
           echo "Using SDK manager: $SDKMANAGER"
           echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
 
+          # The 'yes' process may receive SIGPIPE after sdkmanager has accepted
+          # all licenses. Disable pipefail only for this pipeline so that the
+          # pipeline status reflects sdkmanager, not the helper process.
+          set +o pipefail
           yes | "$SDKMANAGER" --licenses
+          set -o pipefail
+
           "$SDKMANAGER" --install "platforms;android-37" "build-tools;36.0.0"
 
       - name: Set up Gradle
