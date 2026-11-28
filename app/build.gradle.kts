@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.arabicpdfsearch.engine"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.arabicpdfsearch.engine"
