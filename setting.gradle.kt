@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 rootProject.name = "ArabicPDFSearchEngine"
 include(":app")
 
+
